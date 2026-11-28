@@ -1,0 +1,601 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201218"><title>Твій книжковий мейт | kwansooreads</title><style>
+:root{color-scheme:dark;--bg:#201218;--panel:#301e28;--text:#f9e9e4;--muted:#c6a9ad;--accent:#e6b4a6;--line:#68464e}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at top,#4b2638 0,transparent 65%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:580px;margin:auto;padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}header{text-align:center;letter-spacing:.19em;font-size:11px;text-transform:uppercase;color:var(--accent);margin-bottom:24px}section{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0003}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:12px 0 20px}h1{font-size:clamp(40px,9vw,62px)}h2{font-size:clamp(27px,6vw,36px)}p{margin:12px 0}small,.muted{color:var(--muted)}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:13px;padding:13px 16px;color:var(--text);background:transparent;min-height:48px;transition:background .15s,border-color .15s;touch-action:manipulation}button[aria-pressed=true]{background:#563241;border-color:var(--accent)}@media(hover:hover){button:hover:not(:disabled){background:#563241;border-color:var(--accent)}}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:var(--accent);color:#2a1920;font-weight:700;border-color:var(--accent)}@media(hover:hover){.primary:hover:not(:disabled){background:#f1cabb;color:#2a1920}}.wide{width:100%;margin-top:20px}.center{text-align:center}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}.track{height:4px;background:var(--line);border-radius:5px;margin:12px 0 28px;overflow:hidden}.bar{height:100%;background:var(--accent);transition:width .2s}.options{display:grid;gap:9px}.option{text-align:left;display:flex;align-items:center;gap:12px}.letter{flex:0 0 28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;height:28px;color:var(--accent);font-size:12px}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.portrait{width:100%;aspect-ratio:1/1;max-height:440px;border-radius:16px;background:radial-gradient(ellipse,#795061,#362332 65%);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);margin-bottom:22px}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 22%}.monogram{font:80px Georgia,serif;color:#e6b4a6aa}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}.flags{display:grid;gap:10px;margin:24px 0}.flag{border-top:1px solid var(--line);padding-top:10px}.flag strong{display:block;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.09em}.tag{display:inline-block;border:1px solid var(--line);padding:8px 14px;border-radius:30px;color:var(--accent);font-size:13px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.ornament{font:42px Georgia,serif;color:var(--accent)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.side{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:44px;padding:8px 16px;font-size:13px;letter-spacing:.05em;border-radius:999px;color:var(--accent);background:#301e28cc}
+@media(min-width:960px){.side{position:fixed;left:max(20px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);flex-direction:column;margin:0;z-index:5}}
+input[type=text]{font:inherit;width:100%;min-height:50px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:#20121880;color:var(--text)}
+input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.overlay{position:fixed;inset:0;z-index:50;display:flex;background:#12080ddd;overflow-y:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.sheet{position:relative;width:100%;max-width:520px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px clamp(16px,5vw,28px) 26px;box-shadow:0 20px 70px #0006}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.sheet h2{margin-top:6px}.sheet h2:focus{outline:none}
+.msg{min-height:1.6em;margin:12px 0 0;color:var(--muted)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.reveal{display:grid;gap:14px;margin-top:8px}
+.reveal figure{margin:0;animation:pop .6s ease both}
+.reveal figure:nth-child(2){animation-delay:.15s}.reveal figure:nth-child(3){animation-delay:.3s}
+.reveal img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#362332}
+.reveal figcaption{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.reveal figure{animation:none!important}}
+</style></head><body><main><nav class="side" aria-label="Особливі секрети"><button class="chip" data-gate="kwansoo">Для Kwansoo</button><button class="chip" data-gate="anya">Для Ані</button></nav><header>kwansooreads · книжковий дейтинг</header><section id="intro" class="center"><div class="ornament" aria-hidden="true">✧</div><div class="eyebrow">25 чоловіків · 6 запитань · 1 мейт</div><h1>Твій книжковий мейт</h1><p>Декілька сумнівних життєвих рішень — і один чоловік, який тобі судився. Готова дізнатися, хто він?</p><button class="primary wide" id="start">Знайти свого мейта</button><p><small>Без сюжетних спойлерів. Red flags — лише для книжок.</small></p></section><section id="quiz" hidden><div class="meta"><span>Запитання</span><span id="counter"></span></div><div class="track" role="progressbar" aria-label="Прогрес" aria-valuemin="0" aria-valuemax="6"><div id="bar" class="bar"></div></div><h2 id="question" tabindex="-1"></h2><div id="options" class="options"></div><div class="nav"><button id="back">← Назад</button><button id="next" class="primary">Далі →</button></div></section><section id="result" hidden><div class="portrait" id="portrait"></div><div class="eyebrow">Твій книжковий мейт</div><h1 id="name"></h1><p id="book" class="muted"></p><h2 id="label"></h2><p id="desc"></p><div class="flags"><div class="flag"><strong>Green flag</strong><span id="green"></span></div><div class="flag"><strong>Red flag</strong><span id="red"></span></div></div><div class="eyebrow">Ваш романтичний троп</div><p class="tag" id="trope"></p><button class="primary wide" id="share">Поділитися результатом</button><button class="wide" id="restart">Пройти ще раз</button><p id="notice" role="status" class="muted"></p></section><footer>З любов’ю до вигаданих чоловіків · kwansooreads</footer></main><div id="overlay" class="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="gTitle"><button class="close" id="gClose" aria-label="Закрити">✕</button><div id="gBody"></div></div></div><script>
+const QUESTIONS = [
+  [
+    "Що в чоловікові зачепить тебе найперше?",
+    "Харизма й розум: він вміє читати людей.",
+    "Холоднокровність: поряд із ним усе під контролем.",
+    "Гумор і нахабство: з ним точно не занудьгуєш.",
+    "Сила, амбіції та здатність змінити світ.",
+    "Таємничість: хочеться розгадати, хто він насправді."
+  ],
+  [
+    "Яке побачення ти обереш?",
+    "Вечеря при свічках, гарний одяг і трохи розкоші.",
+    "Утеча на край світу, подалі від усіх.",
+    "Бар, жарти, музика й спонтанні пригоди.",
+    "Спільне тренування, змагання або небезпечний квест.",
+    "Тихий вечір удвох, де можна бути собою."
+  ],
+  [
+    "Яка динаміка між вами тебе найбільше приваблює?",
+    "Двоє рівних, які разом можуть усе.",
+    "Від суперництва й колючих реплік до кохання.",
+    "Дружба, довіра й почуття, які довго визрівали.",
+    "Заборонене кохання, від якого не втекти.",
+    "Повільно розтоплювати серце того, хто нікого не підпускає."
+  ],
+  [
+    "У світі починається апокаліпсис. Що має робити твій мейт?",
+    "Зібрати союзників і придумати план.",
+    "Тримати оборону й подбати, щоб ми вижили.",
+    "Вигадати абсолютно божевільний, але дієвий план.",
+    "Кинути виклик системі, навіть якщо шансів мало.",
+    "Знайти шлях, якого ніхто інший не помітив."
+  ],
+  [
+    "Який книжковий red flag ти переживеш заради сюжету?",
+    "Він має секрети та любить усе контролювати.",
+    "Його важко змусити говорити про почуття.",
+    "Він магніт для хаосу й неприємностей.",
+    "Його обов’язок постійно конкурує з коханням.",
+    "Між нами буквально стоїть прокляття або небезпечне минуле."
+  ],
+  [
+    "Що для тебе найромантичніше?",
+    "Він бачить у мені рівну й підтримує мої амбіції.",
+    "Він доводить свою відданість вчинками, а не словами.",
+    "Він змушує мене сміятися навіть у найгірший день.",
+    "Він дозволяє мені побачити свою вразливість.",
+    "Ми обираємо одне одного, навіть коли весь світ проти."
+  ]
+];
+const HEROES = [
+  {
+    "id": 1,
+    "name": "Різенд",
+    "book": "Двір шипів і троянд",
+    "label": "Володар нічного двору",
+    "profile": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "desc": "Тобі потрібен не просто коханий, а рівний партнер: блискучий стратег із гострим язиком, який не боїться твоєї сили. Разом ви могли б стати найнебезпечнішою парою при дворі.",
+    "green": "Вірить у твою силу",
+    "red": "Схильність до таємниць і маніпуляцій",
+    "trope": "Power couple / Fated mates",
+    "image": "images/Rhysand.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Люсьєн",
+    "book": "Двір шипів і троянд",
+    "label": "Лис із золотим серцем",
+    "profile": [
+      2,
+      4,
+      2,
+      4,
+      0,
+      2
+    ],
+    "desc": "Ти цінуєш дотепність, чуйність і тиху відданість. Тобі ближчий чоловік, із яким можна пережити складний день, посміятися і поступово побудувати довіру.",
+    "green": "Дипломатичність і відданість",
+    "red": "Вантаж минулого",
+    "trope": "Slow burn / Fated mates",
+    "image": "images/Lucien Vanserra.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Доріан",
+    "book": "Трон зі скла",
+    "label": "Король із чарівною усмішкою",
+    "profile": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      3
+    ],
+    "desc": "Твій типаж — розумний, чарівний чоловік, за легкою усмішкою якого ховається глибина. Тобі важливо, щоб він умів фліртувати, змінюватися й не боявся складних почуттів.",
+    "green": "Відкритість до змін",
+    "red": "Важке минуле й обов’язки",
+    "trope": "Royal romance / Healing",
+    "image": "images/Dorian.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Рован",
+    "book": "Трон зі скла",
+    "label": "Воїн, який залишається",
+    "profile": [
+      1,
+      3,
+      4,
+      1,
+      1,
+      1
+    ],
+    "desc": "Ти обираєш надійність і силу характеру, а не красиві обіцянки. Тобі пасує суворий воїн, з яким довіра народжується поволі, зате витримує найважчі випробування.",
+    "green": "Відданість і повага до сили",
+    "red": "Емоційна закритість",
+    "trope": "Slow burn / Fated mates",
+    "image": "images/Rowan Whitethorn.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Рунн",
+    "book": "Місто півмісяця",
+    "label": "Принц із душею бунтаря",
+    "profile": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      4
+    ],
+    "desc": "Твій ідеал може мати королівський титул, але йому значно комфортніше серед друзів. Тебе приваблюють гумор, людяність і готовність ризикувати заради тих, кого він любить.",
+    "green": "Вірність близьким",
+    "red": "Сімейний багаж",
+    "trope": "Forbidden love / Found family",
+    "image": "images/Ruhn Dannan.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Джакс",
+    "book": "Одного разу розбите серце",
+    "label": "Принц сердець",
+    "profile": [
+      4,
+      1,
+      3,
+      4,
+      4,
+      4
+    ],
+    "desc": "Тебе приваблюють казкові таємниці, гострі репліки й небезпечна хімія. З Джаксом ти точно не отримаєш просту історію кохання, але отримаєш сюжет, від якого важко відірватися.",
+    "green": "Здатність на глибокі почуття",
+    "red": "Маніпуляції й прокляття",
+    "trope": "Forbidden love / Slow burn",
+    "image": "images/Jacks.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Аарон Ворнер",
+    "book": "Знищ мене",
+    "label": "Холодний зовні, вогонь усередині",
+    "profile": [
+      1,
+      0,
+      4,
+      0,
+      0,
+      4
+    ],
+    "desc": "Тобі подобається контраст між бездоганним самоконтролем і прихованою вразливістю. Ти хочеш, щоб чоловік бачив твою силу там, де інші бачать загрозу.",
+    "green": "Віра в потенціал коханої",
+    "red": "Контроль і морально складне минуле",
+    "trope": "Enemies to lovers / Devotion",
+    "image": "images/Aaron Warner.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Дерроу",
+    "book": "Червоне повстання",
+    "label": "Революціонер",
+    "profile": [
+      3,
+      3,
+      0,
+      3,
+      3,
+      4
+    ],
+    "desc": "Ти закохуєшся в людей із метою, більшою за них самих. Тобі пасує партнер, із яким можна боротися за майбутнє, хоча часом доведеться нагадувати йому, що він теж людина.",
+    "green": "Рішучість і відданість справі",
+    "red": "Схильність жертвувати собою та стосунками",
+    "trope": "Power couple / Against the world",
+    "image": "images/Darrow.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Севро",
+    "book": "Червоне повстання",
+    "label": "Гоблін із відданим серцем",
+    "profile": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2
+    ],
+    "desc": "Твоє кохання — це чорний гумор, відсутність пафосу й абсолютна вірність своїм. Тебе не лякає дивакуватість: набагато важливіше знати, що у складну мить він не покине тебе.",
+    "green": "Вірність своїм",
+    "red": "Імпульсивність і хаос",
+    "trope": "Partners in crime / Found family",
+    "image": "images/Sevro.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Кассіус",
+    "book": "Червоне повстання",
+    "label": "Лицар із непростим минулим",
+    "profile": [
+      0,
+      3,
+      1,
+      3,
+      3,
+      3
+    ],
+    "desc": "Ти цінуєш шляхетність не як титул, а як вибір. Тобі пасує харизматичний чоловік, який здатен переосмислити власні помилки й знайти новий шлях.",
+    "green": "Здатність змінюватися",
+    "red": "Конфлікт між почуттями та честю",
+    "trope": "Redemption / Second chances",
+    "image": "images/Cassius.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Ксейден",
+    "book": "Четверте крило",
+    "label": "Небезпечний союзник",
+    "profile": [
+      1,
+      3,
+      0,
+      3,
+      0,
+      4
+    ],
+    "desc": "Твоя історія має починатися з напруги, взаємної поваги й небезпечних секретів. Тобі потрібен той, хто не недооцінює тебе навіть тоді, коли ви по різні боки барикад.",
+    "green": "Повага до твоїх здібностей",
+    "red": "Секретність",
+    "trope": "Enemies to lovers / Power couple",
+    "image": "images/Xaden Riorson.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Карл",
+    "book": "Dungeon Crawler Carl",
+    "label": "Чоловік, який пережив би апокаліпсис",
+    "profile": [
+      2,
+      2,
+      1,
+      2,
+      3,
+      2
+    ],
+    "desc": "Ти прагнеш партнера, який не загубиться в абсурдній катастрофі, має совість і може пожартувати навіть у безвиході. Бонус: доведеться заслужити схвалення Принцеси Пончик.",
+    "green": "Винахідливість і турбота про своїх",
+    "red": "Вічно в режимі виживання",
+    "trope": "Survival partners / Found family",
+    "image": "images/Dungeon Crawler Carl.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Харлан",
+    "book": "Starside",
+    "label": "Загадковий королівський вартовий",
+    "profile": [
+      4,
+      3,
+      1,
+      0,
+      4,
+      0
+    ],
+    "desc": "Ти любиш сильних суперників, від яких неможливо відвести погляд. Холодний стратег із таємничим минулим і напруженим суперництвом — саме твій книжковий хаос.",
+    "green": "Майстерність і самовладання",
+    "red": "Недовіра та минулі зради",
+    "trope": "Enemies to lovers / Forced proximity",
+    "image": "images/Raken Harlan.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Такеши",
+    "book": "Us Dark Few",
+    "label": "Вартовий із крижаним поглядом",
+    "profile": [
+      1,
+      1,
+      3,
+      1,
+      1,
+      4
+    ],
+    "desc": "Тебе приваблюють стримані чоловіки, чиї справжні почуття важко прочитати. Твоя історія — про довіру, яку треба заслужити в обставинах, де відкритість небезпечна.",
+    "green": "Витримка й дисципліна",
+    "red": "Суворість і закритість",
+    "trope": "Forbidden love / Slow burn",
+    "image": "images/Takeshi Steele.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Ксан",
+    "book": "Songbird of the Sorrows",
+    "label": "Незбагненна магічна сила",
+    "profile": [
+      4,
+      1,
+      4,
+      4,
+      1,
+      3
+    ],
+    "desc": "Тебе цікавить не очевидний принц, а чоловік із невідомим минулим та власними таємницями. Ти обираєш складний шлях до довіри й пригоди, які неможливо передбачити.",
+    "green": "Внутрішня сила",
+    "red": "Секретність і недовіра",
+    "trope": "Uneasy allies / Slow burn",
+    "image": "images/Xan Songbird.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Кетан",
+    "book": "The Spider’s Mate",
+    "label": "Незвичайний захисник",
+    "profile": [
+      1,
+      4,
+      2,
+      1,
+      4,
+      1
+    ],
+    "desc": "Ти готова дивитися далі за зовнішність і цінуєш того, хто доводить турботу щодня. Твоя історія — про довіру між двома дуже різними світами.",
+    "green": "Турбота й відданість",
+    "red": "Надмірна захисність",
+    "trope": "Monster romance / Fated mates",
+    "image": "images/Kethan.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Талан",
+    "book": "Avalon Tower",
+    "label": "Небезпечний принц фейрі",
+    "profile": [
+      4,
+      0,
+      3,
+      4,
+      0,
+      3
+    ],
+    "desc": "Ти любиш королівські інтриги, неоднозначні наміри й діалоги, у яких кожне слово має подвійний сенс. Тобі пасує історія, де довіру не можна сприймати як даність.",
+    "green": "Розум і харизма",
+    "red": "Приховані мотиви",
+    "trope": "Royal intrigue / Forbidden attraction",
+    "image": "images/Prince Talan.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Гантер",
+    "book": "Cowboy Casual",
+    "label": "Ковбой із гострим язиком",
+    "profile": [
+      2,
+      4,
+      2,
+      1,
+      3,
+      2
+    ],
+    "desc": "Тобі подобаються жарти, прості радощі й чоловік, із яким можна почуватися вдома. Але навіть під легкою ковбойською усмішкою може ховатися дуже непроста історія почуттів.",
+    "green": "Сімейна відданість",
+    "red": "Почуття провини та нерішучість",
+    "trope": "Small-town romance / Forbidden love",
+    "image": "images/Hunter.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Капітан",
+    "book": "The Song of Salt and Shadow",
+    "label": "Капітан проклятого корабля",
+    "profile": [
+      4,
+      1,
+      1,
+      2,
+      4,
+      4
+    ],
+    "desc": "Тебе кличе море, свобода та романтика небезпечних подорожей. Твоя історія — про двох людей із власними таємницями, яким доведеться навчитися довіряти одне одному.",
+    "green": "Рішучість і відповідальність",
+    "red": "Недовіра й прокляття",
+    "trope": "Siren & pirate / Enemies to lovers",
+    "image": "images/Sable Crowe.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Генрі Вульф",
+    "book": "The Wolf Hotel",
+    "label": "Мільярдер, якому важко сказати ні",
+    "profile": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "desc": "Тебе приваблює впевненість, розкіш і чоловік, який знає, чого хоче. Найцікавіше для тебе — побачити, що ховається за його контролем і бездоганним фасадом.",
+    "green": "Цілеспрямованість",
+    "red": "Нерівність влади й контроль",
+    "trope": "Boss romance / Forbidden love",
+    "image": "images/Henry Wolf.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Тарантула",
+    "book": "The Emperor’s Enemy",
+    "label": "Асасин із найгіршим резюме",
+    "profile": [
+      3,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "desc": "Ти прийшла за справжнім enemies to lovers, де слова про ворогів — не перебільшення. Тебе захоплюють суперництво, небезпека та абсолютно непередбачувана хімія.",
+    "green": "Майстерність і витримка",
+    "red": "Жорстокість і небезпечне минуле",
+    "trope": "True enemies to lovers / Training",
+    "image": "images/Taranula.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Рун",
+    "book": "Mooncursed",
+    "label": "Король із морських глибин",
+    "profile": [
+      4,
+      0,
+      3,
+      4,
+      4,
+      4
+    ],
+    "desc": "Тобі подобаються стародавні прокляття, заборонене бажання й атмосфера похмурої казки. Ти хочеш історію, в якій близькість поступово перемагає страх.",
+    "green": "Потенціал для глибокої близькості",
+    "red": "Прокляття й небезпечні таємниці",
+    "trope": "Arranged marriage / Forbidden love",
+    "image": "images/Run.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Чотири",
+    "book": "The Sixth Faction",
+    "label": "Тихий захисник",
+    "profile": [
+      1,
+      3,
+      2,
+      1,
+      1,
+      3
+    ],
+    "desc": "Ти обираєш стриману силу, взаємну довіру й чоловіка, який не має потреби доводити щось усім навколо. Твій ідеал — партнер, з яким можна зустріти власні страхи.",
+    "green": "Самовладання й мужність",
+    "red": "Закритість і страх вразливості",
+    "trope": "Slow burn / Trust",
+    "image": "images/Four.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Кіаран",
+    "book": "The Code of Blood",
+    "label": "Вампірський володар війни",
+    "profile": [
+      1,
+      0,
+      3,
+      4,
+      0,
+      4
+    ],
+    "desc": "Тебе приваблює похмура атмосфера, інтелектуальні двобої та персонажі з небезпечними намірами. Ти шукаєш складну вигадану історію, а не зразок здорових стосунків.",
+    "green": "Стратегічний розум",
+    "red": "Жорстокість і нерівність влади",
+    "trope": "Vampire romance / Captor & captive",
+    "image": "images/Ciaran.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Кіон Локк",
+    "book": "The Winged Game",
+    "label": "Суперник, який не дає розслабитися",
+    "profile": [
+      2,
+      3,
+      1,
+      4,
+      0,
+      0
+    ],
+    "desc": "Твій романтичний сценарій — змагання, колючі репліки та поступове усвідомлення, що суперник може стати найкращим союзником. Тобі потрібен той, хто кидає виклик твоїм здібностям.",
+    "green": "Майстерність і конкурентний дух",
+    "red": "Суперництво та минулі образи",
+    "trope": "Rivals to lovers / Sports romance",
+    "image": "images/Kion Lok.jpg"
+  }
+];
+
+</script><script>
+'use strict';const $=id=>document.getElementById(id);let step=0,answers=Array(6).fill(null),winner=null;const weights=[3,2,4,3,2,4];const show=id=>{for(const x of ['intro','quiz','result'])$(x).hidden=x!==id;window.scrollTo(0,0)};function render(){show('quiz');$('counter').textContent=`${step+1} / 6`;$('bar').style.width=`${(step+1)/6*100}%`;document.querySelector('.track').setAttribute('aria-valuenow',step+1);$('question').textContent=QUESTIONS[step][0];$('options').replaceChildren();QUESTIONS[step].slice(1).forEach((answer,i)=>{const b=document.createElement('button');b.className='option';b.setAttribute('aria-pressed',String(answers[step]===i));const l=document.createElement('span');l.className='letter';l.textContent='АБВГД'[i];const t=document.createElement('span');t.textContent=answer;b.append(l,t);b.onclick=()=>{answers[step]=i;document.querySelectorAll('.option').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));$('next').disabled=false};$('options').append(b)});$('back').disabled=step===0;$('next').disabled=answers[step]===null;$('next').textContent=step===5?'Побачити мейта ✧':'Далі →';$('question').focus({preventScroll:true})}
+function match(a){const scored=HEROES.map(h=>[h,h.profile.reduce((sum,v,i)=>sum+(v===a[i]?weights[i]:0),0)]);const best=Math.max(...scored.map(x=>x[1]));const tied=scored.filter(x=>x[1]===best);const key=a.reduce((s,v,i)=>s+v*5**i,0);return tied[key%tied.length][0]}
+function finish(){winner=match(answers);show('result');for(const k of ['name','book','label','desc','green','red','trope'])$(k).textContent=winner[k];const portrait=$('portrait');portrait.replaceChildren();const fallback=document.createElement('span');fallback.className='monogram';fallback.textContent=winner.name.split(' ').map(s=>s[0]).slice(0,2).join('');portrait.append(fallback);const img=new Image();img.alt=`Ілюстрація: ${winner.name}`;img.decoding='async';img.onload=()=>portrait.replaceChildren(img);img.src=encodeURI(winner.image);$('notice').textContent=''}
+$('start').onclick=()=>render();$('back').onclick=()=>{if(step>0){step--;render()}};$('next').onclick=()=>{if(answers[step]===null)return;if(step<5){step++;render()}else finish()};$('restart').onclick=()=>{answers=Array(6).fill(null);step=0;winner=null;show('intro')};$('share').onclick=async()=>{if(!winner)return;const text=`Мій книжковий мейт — ${winner.name} (${winner.book})! А хто твій?`;try{if(navigator.share){await navigator.share({title:'Твій книжковий мейт',text,url:location.protocol.startsWith('http')?location.href:undefined});return}if(navigator.clipboard){await navigator.clipboard.writeText(text+' '+(location.protocol.startsWith('http')?location.href:''));$('notice').textContent='Результат скопійовано.';return}}catch(e){if(e.name==='AbortError')return}$('notice').textContent=text};
+</script><script>
+'use strict';
+/* ====== НАЛАШТУВАННЯ КНОПОК-СЕКРЕТІВ ====== */
+// Для Kwansoo: усі прийнятні варіанти відповіді на «Що завжди каже Катя?».
+// Регістр і розділові знаки ігноруються; відповідь має збігатися з варіантом повністю.
+const KWANSOO_ANSWERS=['Да'];
+const KWANSOO_PICS=[['Sett','images/Sett.jpg',736,414],['Yone','images/Yone.jpg',705,1000],['Kayn','images/Kayn bicep heart.jpg',735,967]];
+// Та сама картинка Кетана, що й у результаті квізу (HEROES, id 16).
+const ANYA_PIC=['Кетан','images/Kethan.jpg',856,1000];
+/* ========================================= */
+(()=>{
+const $=id=>document.getElementById(id),overlay=$('overlay'),sheet=$('sheet'),body=$('gBody');
+let opener=null;
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}e.append(...k);return e};
+const norm=s=>s.toLowerCase().replace(/[’ʼ`´]/g,"'").replace(/[^\p{L}\p{N}\s']/gu,' ').replace(/\s+/g,' ').trim();
+const title=(eyebrow,text)=>[el('div',{class:'eyebrow'},eyebrow),el('h2',{id:'gTitle',tabIndex:-1},text)];
+const fig=([name,src,w,h])=>el('figure',{},el('img',{src:encodeURI(src),alt:name,width:w,height:h,decoding:'async'}),el('figcaption',{},name));
+
+function kwansoo(){
+  const input=el('input',{type:'text',name:'answer',autocomplete:'off',autocapitalize:'off',spellcheck:false,enterKeyHint:'go','aria-label':'Твоя відповідь',placeholder:'Твоя відповідь'});
+  const msg=el('p',{class:'msg',role:'status'});
+  const form=el('form',{},input,msg,el('button',{class:'primary wide',type:'submit'},'Відкрити'));
+  form.onsubmit=e=>{e.preventDefault();const v=norm(input.value),ok=KWANSOO_ANSWERS.map(norm).filter(Boolean).some(a=>v===a);
+    if(!v){msg.textContent='Спочатку напиши відповідь.';return}
+    if(!ok){msg.textContent='Хм, не те. Спробуй ще раз.';input.select();return}
+    body.replaceChildren(...title('Для Kwansoo','Правильно ✧'),el('div',{class:'reveal'},...KWANSOO_PICS.map(fig)));$('gTitle').focus({preventScroll:true})};
+  body.replaceChildren(...title('Для Kwansoo','Що завжди каже Катя?'),form);
+}
+function anya(){
+  const msg=el('p',{class:'msg',role:'status'});
+  const yes=el('button',{class:'primary',type:'button'},'Так'),no=el('button',{type:'button'},'Ні');
+  yes.onclick=()=>{body.replaceChildren(...title('Для Ані','Тоді це для вас ✧'),el('div',{class:'reveal'},fig(ANYA_PIC)));$('gTitle').focus({preventScroll:true})};
+  no.onclick=()=>{msg.textContent='Тоді ця таємниця не для вас 🙂'};
+  body.replaceChildren(...title('Для Ані','Ви Аня Бжбж?'),el('div',{class:'choices'},yes,no),msg);
+}
+const gates={kwansoo,anya};
+function open(name,btn){opener=btn;gates[name]();overlay.hidden=false;document.body.style.overflow='hidden';sheet.scrollTop=0;overlay.scrollTop=0;$('gTitle').focus({preventScroll:true})}
+function close(){overlay.hidden=true;document.body.style.overflow='';body.replaceChildren();if(opener)opener.focus({preventScroll:true})}
+document.querySelectorAll('[data-gate]').forEach(b=>b.onclick=()=>open(b.dataset.gate,b));
+$('gClose').onclick=close;
+overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+document.addEventListener('keydown',e=>{if(overlay.hidden)return;if(e.key==='Escape'){close();return}
+  if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button,input')].filter(x=>!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||document.activeElement===$('gTitle'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+</script></body></html>
